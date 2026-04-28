@@ -1,0 +1,37 @@
+def hello_world():
+  # This script demonstrates a simple pick-and-place loop
+  
+  # Parameters for movement (acceleration in rad/s^2 or m/s^2, velocity in rad/s or m/s)
+  accel_joint = 1.2
+  vel_joint = 0.25
+  accel_linear = 1.2
+  vel_linear = 0.25
+
+  while (True):
+    # 1. MoveJ to home position (joint angles in radians)
+    # MoveJ is best for large movements as it finds the most efficient joint path
+    movej([0.0, -1.57, 1.57, -1.57, -1.57, 0.0], a=accel_joint, v=vel_joint)
+    
+    # 2. MoveL to pick position (Pose: p[x, y, z, rx, ry, rz] in meters and radians)
+    # MoveL ensures a straight-line path, crucial for approaching objects
+    movel(p[0.2, -0.2, 0.2, 0, 3.14, 0], a=accel_linear, v=vel_linear)
+    
+    # 3. Simulate gripper close (Set standard digital output 0 to HIGH)
+    set_standard_digital_out(0, True)
+    
+    # 4. Wait 0.5 seconds
+    sleep(0.5)
+    
+    # 5. MoveL to place position
+    movel(p[0.2, 0.2, 0.2, 0, 3.14, 0], a=accel_linear, v=vel_linear)
+    
+    # 6. Simulate gripper open (Set standard digital output 0 to LOW)
+    set_standard_digital_out(0, False)
+    
+    # 7. Wait 0.5 seconds before repeating
+    sleep(0.5)
+  end
+end
+
+# The entry point for the script
+hello_world()

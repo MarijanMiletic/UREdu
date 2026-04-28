@@ -1,0 +1,10 @@
+# Docker
+.docker/
+
+# URSim temporary files
+programs/*
+!programs/hello_world.script
+
+# OS files
+.DS_Store
+Thumbs.db

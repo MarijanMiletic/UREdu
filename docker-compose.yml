@@ -1,0 +1,27 @@
+services:
+  ursim:
+    image: universalrobots/ursim_e-series:latest
+    container_name: ursim_ur5e
+    environment:
+      # Specifies the robot model to simulate
+      - ROBOT_MODEL=UR5e
+    ports:
+      # Dashboard server (remote control of the simulator)
+      - "29999:29999"
+      # Primary Interface (sending scripts and receiving data)
+      - "30001:30001"
+      # Secondary Interface
+      - "30002:30002"
+      # Realtime Interface (high-speed data output)
+      - "30003:30003"
+      # RTDE Interface (Robot Technology Data Exchange)
+      - "30004:30004"
+      # VNC Web Interface (noVNC for the Teach Pendant GUI)
+      - "6080:6080"
+      # Standard VNC Port (for external VNC viewers)
+      - "5900:5900"
+    volumes:
+      # Persistent storage for programs and installation settings
+      - ./programs:/ursim/programs
+    # Ensure the simulator restarts automatically
+    restart: always
